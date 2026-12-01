@@ -1,15 +1,34 @@
 import { useState } from "react";
-import { AlertTriangle, CalendarDays, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CalendarDays, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Field, PageTitle } from "../../components/ui/index.js";
 import { createLead } from "../../services/leadService.js";
 
 const EMPTY_FORM = { name: "", email: "", phone: "", instrument: "" };
 
+const INSTRUMENT_OPTIONS = [
+  "Piano",
+  "Teclado",
+  "Violão",
+  "Guitarra",
+  "Baixo",
+  "Bateria",
+  "Violino",
+  "Viola",
+  "Violoncelo",
+  "Ukulele",
+  "Cavaquinho",
+  "Flauta",
+  "Saxofone",
+  "Canto",
+  "Musicalização",
+];
+
 const FIELDS = [
   { name: "name", label: "Nome completo", full: true },
   { name: "email", label: "E-mail", type: "email" },
   { name: "phone", label: "Telefone", type: "tel" },
-  { name: "instrument", label: "Instrumento" },
+  { name: "instrument", label: "Instrumento", list: "instrument-options" },
 ];
 
 export function LandingPage() {
@@ -30,6 +49,10 @@ export function LandingPage() {
 
   return (
     <main className="view landing-page">
+      <Link to="/" className="text-button">
+        <ArrowLeft size={16} />
+        Voltar
+      </Link>
       <PageTitle
         eyebrow="NOTE SYSTEM / SITE PÚBLICO"
         title={
@@ -49,17 +72,23 @@ export function LandingPage() {
         </div>
         <form className="entity-form" onSubmit={submit}>
           <div className="form-grid">
-            {FIELDS.map(({ name, label, type = "text", full }) => (
+            {FIELDS.map(({ name, label, type = "text", full, list }) => (
               <Field key={name} label={label} full={full}>
                 <input
                   required
                   type={type}
+                  list={list}
                   value={form[name]}
                   onChange={(event) => setForm((current) => ({ ...current, [name]: event.target.value }))}
                 />
               </Field>
             ))}
           </div>
+          <datalist id="instrument-options">
+            {INSTRUMENT_OPTIONS.map((option) => (
+              <option key={option} value={option} />
+            ))}
+          </datalist>
           {status.state === "sent" && (
             <div className="form-success" role="status">
               <CheckCircle2 size={16} />
