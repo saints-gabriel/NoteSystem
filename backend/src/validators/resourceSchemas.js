@@ -28,6 +28,8 @@ const definitions = {
       name: z.string().trim().min(2),
       course: text,
       teacher: text,
+      // Instrutores adicionais (além do principal): o repasse é dividido entre todos.
+      teachers: z.array(text).optional(),
       email: optionalEmail,
       phone: optionalText,
       level: z.enum(["Iniciante", "Intermediário", "Avançado"]).optional(),

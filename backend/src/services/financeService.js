@@ -1,6 +1,7 @@
 import * as records from "../repositories/recordRepository.js";
 import { addMonths, lastMonthKeys, monthKeyOf } from "../utils/dates.js";
 import { percent, sum } from "../utils/numbers.js";
+import { computePayouts } from "./payoutCalculator.js";
 import { getSettings } from "./settingsService.js";
 
 const isPaid = (transaction) => transaction.status === "Pago";
@@ -77,18 +78,5 @@ export async function getPayouts(requestedMonth, now = new Date()) {
     records.findAll("teachers"),
   ]);
   const paid = inMonth(transactions, month).filter(isPaid);
-  const teacherOf = new Map(students.map((student) => [student.name, student.teacher]));
-
-  const items = teachers.map((teacher) => {
-    const base = paid.filter((item) => teacherOf.get(item.student) === teacher.name);
-    const baseAmount = sum(base, (item) => item.amount);
-    return {
-      teacher: teacher.name,
-      commissionRate: teacher.commissionRate,
-      students: new Set(base.map((item) => item.student)).size,
-      baseAmount,
-      payout: Math.round(baseAmount * teacher.commissionRate * 100) / 100,
-    };
-  });
-  return { month, items, total: sum(items, (item) => item.payout) };
+  return { month, ...computePayouts({ transactions: paid, students, teachers }) };
 }
