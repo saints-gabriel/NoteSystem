@@ -1,5 +1,5 @@
 import { LogOut } from "lucide-react";
-import { AsyncContent, PageTitle } from "../../components/ui/index.js";
+import { AsyncContent, PageTitle, ThemeToggle } from "../../components/ui/index.js";
 import { useSession } from "../../context/SessionContext.jsx";
 import { useAsync } from "../../hooks/useAsync.js";
 import { getPortal } from "../../services/portalService.js";
@@ -18,10 +18,13 @@ export function StudentPortalPage() {
         title={`Olá, ${firstName(user?.name) || "estudante"}.`}
         description="Dados carregados pela API para a sua conta."
         actions={
-          <button className="button button-secondary" onClick={signOut}>
-            <LogOut size={16} />
-            Sair
-          </button>
+          <>
+            <ThemeToggle />
+            <button className="button button-secondary" onClick={signOut}>
+              <LogOut size={16} />
+              Sair
+            </button>
+          </>
         }
       />
       <AsyncContent query={query}>{(portal) => <PortalContent portal={portal} user={user} />}</AsyncContent>

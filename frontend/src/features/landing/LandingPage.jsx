@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AlertTriangle, ArrowLeft, CalendarDays, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Field, PageTitle } from "../../components/ui/index.js";
+import { Field, PageTitle, ThemeToggle } from "../../components/ui/index.js";
 import { createLead } from "../../services/leadService.js";
 
 const EMPTY_FORM = { name: "", email: "", phone: "", instrument: "" };
@@ -107,6 +107,7 @@ export function LandingPage() {
           </button>
         </form>
       </section>
+      <ThemeToggle floating />
     </main>
   );
 }

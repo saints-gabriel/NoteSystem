@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronRight, Menu } from "lucide-react";
 import { useLocation } from "react-router-dom";
+import { ThemeToggle } from "../ui/ThemeToggle.jsx";
 import { findNavItem } from "../../config/navigation.js";
 import { GlobalSearch } from "./GlobalSearch.jsx";
 import { NotificationsPopover } from "./NotificationsPopover.jsx";
@@ -24,6 +25,7 @@ export function Topbar({ onOpenMenu }) {
       </div>
       <div className="topbar-actions">
         <GlobalSearch />
+        <ThemeToggle />
         <NotificationsPopover
           open={popover === "notifications"}
           onToggle={toggle("notifications")}

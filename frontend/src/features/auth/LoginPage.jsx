@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { Field, Logo, PageTitle } from "../../components/ui/index.js";
+import { Field, Logo, PageTitle, ThemeToggle } from "../../components/ui/index.js";
 import { homePathFor } from "../../config/roles.js";
 import { useSession } from "../../context/SessionContext.jsx";
 
@@ -30,6 +30,7 @@ export function LoginPage() {
 
   return (
     <main className="view" style={{ maxWidth: 480, margin: "10vh auto" }}>
+      <ThemeToggle floating />
       <section className="panel settings-panel">
         <Logo />
         <PageTitle
