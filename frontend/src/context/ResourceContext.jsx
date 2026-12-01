@@ -65,14 +65,15 @@ export function ResourceProvider({ children }) {
   return <ResourceContext.Provider value={value}>{children}</ResourceContext.Provider>;
 }
 
-export function useResource(kind) {
+/** `enabled: false` evita a requisição (ex.: coleção que o papel atual não pode ler). */
+export function useResource(kind, { enabled = true } = {}) {
   const context = useContext(ResourceContext);
   if (!context) throw new Error("useResource deve ser usado dentro de <ResourceProvider>.");
   const { state, load, create, update } = context;
 
   useEffect(() => {
-    load(kind);
-  }, [kind, load]);
+    if (enabled) load(kind);
+  }, [kind, load, enabled]);
 
   const entry = state[kind] ?? EMPTY;
   const ready = entry.status === "ready";
@@ -80,7 +81,7 @@ export function useResource(kind) {
   return {
     items: entry.items,
     data: ready ? entry.items : null,
-    loading: !ready && entry.status !== "error",
+    loading: enabled && !ready && entry.status !== "error",
     error: entry.error,
     reload: useCallback(() => load(kind, { force: true }), [load, kind]),
     create: useCallback((data) => create(kind, data), [create, kind]),

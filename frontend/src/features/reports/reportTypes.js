@@ -1,4 +1,5 @@
 import { Activity, CalendarDays, TrendingUp, UserRoundCheck } from "lucide-react";
+import { ROLES } from "../../config/roles.js";
 
 export const REPORT_TYPES = [
   {
@@ -12,6 +13,7 @@ export const REPORT_TYPES = [
     name: "Desempenho financeiro",
     icon: TrendingUp,
     desc: "Receita, ticket médio e inadimplência.",
+    roles: [ROLES.ADMIN],
   },
   {
     id: "attendance",

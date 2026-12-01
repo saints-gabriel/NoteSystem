@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronRight, Download, Sparkles, Zap } from "lucide-react";
 import { RevenueChart } from "../../components/charts/RevenueChart.jsx";
 import { AsyncContent, Badge, PageTitle } from "../../components/ui/index.js";
+import { useSession } from "../../context/SessionContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { useAsync } from "../../hooks/useAsync.js";
 import { getReport } from "../../services/reportService.js";
@@ -14,11 +15,13 @@ const formatKpi = (kpi) => FORMATTERS[kpi.format](kpi.value);
 
 export function ReportsPage() {
   const { showToast } = useToast();
-  const [type, setType] = useState(REPORT_TYPES[0].id);
+  const { user } = useSession();
+  const availableTypes = REPORT_TYPES.filter((item) => !item.roles || item.roles.includes(user.role));
+  const [type, setType] = useState(availableTypes[0].id);
   const [period, setPeriod] = useState(REPORT_PERIODS[0].id);
   const query = useAsync(() => getReport(type, period), [type, period]);
 
-  const typeInfo = REPORT_TYPES.find((item) => item.id === type);
+  const typeInfo = availableTypes.find((item) => item.id === type);
   const periodLabel = REPORT_PERIODS.find((item) => item.id === period).label;
 
   const refresh = async () => {
@@ -52,7 +55,7 @@ export function ReportsPage() {
       />
       <div className="report-controls">
         <div className="report-types">
-          {REPORT_TYPES.map((item) => (
+          {availableTypes.map((item) => (
             <button
               key={item.id}
               className={type === item.id ? "active" : ""}

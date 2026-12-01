@@ -10,12 +10,14 @@ import { ADMIN_ONLY, STAFF_ROLES } from "./roles.js";
  */
 const staffResource = { read: STAFF_ROLES, create: STAFF_ROLES, update: STAFF_ROLES, audited: true };
 const adminManagedResource = { read: STAFF_ROLES, create: ADMIN_ONLY, update: ADMIN_ONLY, audited: true };
+// Dados financeiros: somente o administrador lê ou altera (professores não acessam cobranças).
+const adminOnlyResource = { read: ADMIN_ONLY, create: ADMIN_ONLY, update: ADMIN_ONLY, audited: true };
 
 export const RESOURCES = Object.freeze({
   students: staffResource,
   classes: staffResource,
   groups: staffResource,
-  transactions: staffResource,
+  transactions: adminOnlyResource,
   evaluations: staffResource,
   notifications: staffResource,
   events: staffResource,

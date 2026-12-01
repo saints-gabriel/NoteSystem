@@ -30,7 +30,13 @@ export const NAV_ITEMS = [
   { id: "students", label: "Alunos", subtitle: "Gestão de matrículas", icon: Users, section: "GESTÃO" },
   { id: "schedule", label: "Agenda", subtitle: "Aulas e disponibilidade", icon: CalendarDays },
   { id: "groups", label: "Turmas & cursos", subtitle: "Estrutura acadêmica", icon: GraduationCap },
-  { id: "finance", label: "Financeiro", subtitle: "Receitas e mensalidades", icon: WalletCards },
+  {
+    id: "finance",
+    label: "Financeiro",
+    subtitle: "Receitas e mensalidades",
+    icon: WalletCards,
+    roles: [ROLES.ADMIN],
+  },
   {
     id: "pedagogy",
     label: "Pedagógico",
@@ -53,7 +59,13 @@ export const NAV_ITEMS = [
     subtitle: "Conteúdo e repertório",
     icon: BookOpenCheck,
   },
-  { id: "finance-hub", label: "Planos & repasses", subtitle: "Operação financeira", icon: WalletCards },
+  {
+    id: "finance-hub",
+    label: "Planos & repasses",
+    subtitle: "Operação financeira",
+    icon: WalletCards,
+    roles: [ROLES.ADMIN],
+  },
   {
     id: "communication",
     label: "Comunicação & eventos",
