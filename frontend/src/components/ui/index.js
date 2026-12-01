@@ -9,3 +9,4 @@ export { ModulePage } from "./ModulePage.jsx";
 export { PageTitle } from "./PageTitle.jsx";
 export { ProgressBar } from "./ProgressBar.jsx";
 export { StatCard } from "./StatCard.jsx";
+export { ThemeToggle } from "./ThemeToggle.jsx";
