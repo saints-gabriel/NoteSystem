@@ -17,6 +17,7 @@ export function answerQuestion(question, { students, classes, transactions }) {
   const text = question.toLowerCase();
 
   if (matches(text, ["atras", "financeiro", "receita"])) {
+    if (!transactions) return "Os dados financeiros estão disponíveis apenas para administradores.";
     const late = transactions.filter((t) => t.status === "Atrasado");
     const paid = transactions.filter((t) => t.status === "Pago");
     return `Há ${late.length} cobranças em atraso, totalizando ${formatCurrency(sumAmount(late))}. O total já recebido na base é ${formatCurrency(sumAmount(paid))}.`;

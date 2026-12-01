@@ -1,6 +1,7 @@
 import { BrainCircuit, ChevronDown, ChevronRight, Settings, Sparkles, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { SETTINGS_ITEM, navItemsFor } from "../../config/navigation.js";
+import { ROLES } from "../../config/roles.js";
 import { useResource } from "../../context/ResourceContext.jsx";
 import { useSession } from "../../context/SessionContext.jsx";
 import { useWorkspaceUi } from "../../context/WorkspaceUiContext.jsx";
@@ -9,7 +10,7 @@ import { Logo } from "../ui/index.js";
 export function Sidebar({ open, onClose }) {
   const { user } = useSession();
   const { assistantOpen, openAssistant } = useWorkspaceUi();
-  const transactions = useResource("transactions");
+  const transactions = useResource("transactions", { enabled: user.role === ROLES.ADMIN });
   const hasOverdue = transactions.items.some((item) => item.status === "Atrasado");
 
   return (

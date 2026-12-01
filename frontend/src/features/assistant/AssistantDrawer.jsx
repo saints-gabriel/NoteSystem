@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Bot, BrainCircuit, Send, X } from "lucide-react";
+import { ROLES } from "../../config/roles.js";
 import { useResource } from "../../context/ResourceContext.jsx";
 import { useSession } from "../../context/SessionContext.jsx";
 import { useWorkspaceUi } from "../../context/WorkspaceUiContext.jsx";
@@ -18,7 +19,8 @@ function AssistantPanel({ onClose }) {
   const { user } = useSession();
   const students = useResource("students");
   const classes = useResource("classes");
-  const transactions = useResource("transactions");
+  const canSeeFinance = user.role === ROLES.ADMIN;
+  const transactions = useResource("transactions", { enabled: canSeeFinance });
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([
     {
@@ -35,7 +37,7 @@ function AssistantPanel({ onClose }) {
     const answer = answerQuestion(question, {
       students: students.items,
       classes: classes.items,
-      transactions: transactions.items,
+      transactions: canSeeFinance ? transactions.items : null,
     });
     setMessages((current) => [...current, { from: "user", text: question }]);
     setInput("");
